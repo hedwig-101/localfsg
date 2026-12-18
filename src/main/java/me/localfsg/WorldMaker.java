@@ -2,6 +2,7 @@ package me.localfsg;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.SaveLevelScreen;
+import net.minecraft.resource.DataPackSettings;
 import net.minecraft.text.TranslatableText;
 import net.minecraft.util.registry.RegistryTracker;
 import net.minecraft.world.Difficulty;
@@ -34,8 +35,8 @@ public final class WorldMaker {
         p.put("level-type", "default");
 
         RegistryTracker.Modifiable tracker = RegistryTracker.create();
-        GeneratorOptions options = GeneratorOptions.fromProperties(tracker, p);
-        LevelInfo info = new LevelInfo(name, GameMode.SURVIVAL, false, Difficulty.EASY, false, new GameRules());
+        GeneratorOptions options = GeneratorOptions.fromProperties(p);
+        LevelInfo info = new LevelInfo(name, GameMode.SURVIVAL, false, Difficulty.EASY, false, new GameRules(), DataPackSettings.SAFE_MODE);
 
         mc.method_29607(name, info, tracker, options); // "createWorld" in later yarn builds
         SeedBank.prefetch(Config.type, Config.nether, 20); // have the next seed ready (after world gen settles)
