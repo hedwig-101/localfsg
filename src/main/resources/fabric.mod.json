@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "localfsg",
+  "version": "${version}",
+  "name": "Local FSG",
+  "description": "Offline filtered-seed button for speedrun practice.",
+  "environment": "client",
+  "entrypoints": { "client": ["me.localfsg.LocalFsgClient"] },
+  "mixins": ["localfsg.mixins.json"],
+  "depends": { "fabricloader": ">=0.9.0", "minecraft": "1.16.1" }
+}
