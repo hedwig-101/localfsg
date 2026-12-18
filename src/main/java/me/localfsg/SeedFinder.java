@@ -1,7 +1,7 @@
 package me.localfsg;
 
 import net.minecraft.util.Identifier;
-import net.minecraft.util.registry.BuiltinRegistries;
+import net.minecraft.util.registry.Registry;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.source.MultiNoiseBiomeSource;
 import net.minecraft.world.biome.source.VanillaLayeredBiomeSource;
@@ -150,21 +150,21 @@ public final class SeedFinder {
         return out;
     }
 
-    /** 1.16.1 API. In 1.16.2+ this becomes getBiomeSource(BuiltinRegistries.BIOME, seed). */
+    /** 1.16.1 API. In 1.16.2+ this becomes getBiomeSource(Registry.BIOME, seed). */
     private static MultiNoiseBiomeSource netherSource(long seed) {
         return MultiNoiseBiomeSource.Preset.NETHER.getBiomeSource(seed);
     }
 
     private static String biomeN(MultiNoiseBiomeSource src, int qx, int qz) {
         Biome b = src.getBiomeForNoiseGen(qx, 0, qz);
-        Identifier id = BuiltinRegistries.BIOME.getId(b);
+        Identifier id = Registry.BIOME.getId(b);
         return id == null ? "" : id.getPath();
     }
 
     // ---- helpers ----
 
     private static VanillaLayeredBiomeSource source(long seed) {
-        return new VanillaLayeredBiomeSource(seed, false, false, BuiltinRegistries.BIOME);
+        return new VanillaLayeredBiomeSource(seed, false, false);
     }
 
     private static boolean badSpawn(VanillaLayeredBiomeSource src) {
@@ -174,7 +174,7 @@ public final class SeedFinder {
 
     private static String biome(VanillaLayeredBiomeSource src, int x, int z) {
         Biome b = src.getBiomeForNoiseGen(x >> 2, 0, z >> 2);
-        Identifier id = BuiltinRegistries.BIOME.getId(b);
+        Identifier id = Registry.BIOME.getId(b);
         return id == null ? "" : id.getPath();
     }
 
